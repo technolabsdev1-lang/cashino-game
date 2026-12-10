@@ -1,0 +1,202 @@
+<!DOCTYPE html><html><head>
+<script>
+(function () {
+  function tune(img) {
+    if (!img || img.tagName !== "IMG" || img.dataset.apTuned) return;
+    img.dataset.apTuned = "1";
+    if (!img.hasAttribute("decoding")) img.decoding = "async";
+    var logo = img.closest && img.closest(".logo, .logo-box, .log-logo, .logo-login");
+    if (!logo && !/logo/i.test(String(img.className || "") + String(img.alt || "")) && !img.hasAttribute("loading")) img.loading = "lazy";
+  }
+  function scan(node) {
+    if (!node || node.nodeType !== 1) return;
+    if (node.tagName === "IMG") tune(node);
+    if (!node.querySelectorAll) return;
+    var list = node.querySelectorAll("img");
+    for (var i = 0; i < list.length; i++) tune(list[i]);
+  }
+  new MutationObserver(function (records) {
+    for (var i = 0; i < records.length; i++) {
+      var nodes = records[i].addedNodes;
+      for (var j = 0; j < nodes.length; j++) scan(nodes[j]);
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
+<script id="localSettingsPage">
+window.__LocalSettingsPage = {
+  name: "LocalSettingsPage",
+  data: function() {
+    return { loading: true, title: "Settings", desc: "", columns: [], rows: [], error: "" };
+  },
+  watch: { "$route": function() { this.loadPage(); } },
+  mounted: function() { this.loadPage(); },
+  methods: {
+    loadPage: function() {
+      var self = this;
+      var key = (this.$route.params && this.$route.params.page) || "";
+      this.loading = true;
+      this.error = "";
+      fetch("/local/settings/" + encodeURIComponent(key), { credentials: "same-origin" })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          self.title = data.title || "Settings";
+          self.desc = data.desc || "";
+          self.columns = data.columns || [];
+          self.rows = data.rows || [];
+          self.loading = false;
+        })
+        .catch(function() {
+          self.error = "Unable to load settings data.";
+          self.loading = false;
+        });
+    }
+  },
+  render: function(h) {
+    var self = this;
+    var head = (this.columns || []).map(function(col) {
+      return h("th", col);
+    });
+    var body = (this.rows || []).map(function(row) {
+      return h("tr", self.columns.map(function(col) {
+        var value = row && row[col];
+        return h("td", value == null ? "" : String(value));
+      }));
+    });
+    return h("div", { staticClass: "p-1 local-settings-page" }, [
+      h("div", { staticClass: "page-title-box" }, [
+        h("h4", { staticClass: "mb-0 font-size-18" }, this.title)
+      ]),
+      h("div", { staticClass: "card" }, [
+        h("div", { staticClass: "card-body" }, [
+          this.desc ? h("p", { staticClass: "text-muted mb-3" }, this.desc) : null,
+          this.loading ? h("p", "Loading...") : null,
+          this.error ? h("p", { staticClass: "text-danger" }, this.error) : null,
+          !this.loading && !this.error ? h("div", { staticClass: "table-responsive" }, [
+            h("table", { staticClass: "table table-striped table-bordered mb-0" }, [
+              h("thead", [h("tr", head)]),
+              h("tbody", body.length ? body : [h("tr", [h("td", { attrs: { colspan: String(this.columns.length || 1) } }, "No records found.")])])
+            ])
+          ]) : null
+        ].filter(Boolean))
+      ])
+    ]);
+  }
+};
+</script>
+<script id="adminUserPcodeInit">
+(function() {
+  var PCODE = "dashboard,ma,ulist,uinsert,bank,raccst,reportpl,reportcb,reportuh,glock,casinores,lcasinores,casinolist,events,searchanalysis,loginuc,withdraw,depo,creditref,uinfo,upass,ulock,block,reporttu,cpnrpt,activeusr,agassign,uregrpt,totpl,uwinloss";
+  function unwrap(raw) {
+    if (!raw) return null;
+    try {
+      var value = JSON.parse(raw);
+      if (value && typeof value === "object" && Object.prototype.hasOwnProperty.call(value, "value")) {
+        value = value.value;
+      }
+      if (typeof value === "string") {
+        try { value = JSON.parse(value); } catch (e) {}
+      }
+      return value && typeof value === "object" ? value : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  try {
+    var user = unwrap(localStorage.getItem("admin_user"));
+    var token = localStorage.getItem("admin_token") || "";
+    if (user && (user.isDemoUser === true || user.isDemo === 1 || /^(demo|demouser)$/i.test(String(user.uname || user.username || "")))) {
+      localStorage.removeItem("admin_token");
+      localStorage.removeItem("admin_user");
+    } else if (user) {
+      if (!user.pcode) user.pcode = PCODE;
+      localStorage.setItem("admin_user", JSON.stringify(user));
+      if (user.token && !localStorage.getItem("admin_token")) {
+        localStorage.setItem("admin_token", user.token);
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+
+<title>PHBJL777</title><link rel="icon" href="/images/favicon.png" type="image/png"><meta charset="utf-8"><meta name="theme-color" content="undefined"><meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1, user-scalable=no"><script src="/js/session-guard.js?v=20260925r5"></script><script async >document.onreadystatechange = function () {
+    var state = document.readyState
+    if (state == 'complete') {
+      document.querySelector('.bodymovinanim').style.display = 'none';
+    }
+}</script><link rel="preload" href="/css/fontawesome.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/css/fontawesome.css"></noscript><link rel="stylesheet" href="/css/app.css"><link rel="preload" href="/css/owl.carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/css/owl.carousel.min.css"></noscript><link rel="preload" href="/css/owl.theme.default.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/css/owl.theme.default.min.css"></noscript><link rel="stylesheet" href="/css/google-fonts.css"><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/custom.css"><link rel="stylesheet" href="/css/responsive.css?v=20260925rouletteTop"><style id="siteLogoMatch">
+.navbar-brand-box{width:auto!important;min-width:140px;max-width:200px;padding:4px 10px!important;text-align:left}
+.logo,.logo.logo-light,.logo.logo-dark{display:block!important;line-height:normal!important}
+.logo span.logo-lg{display:block!important}
+.logo span.logo-sm{display:none!important}
+.logo span.logo-lg .site-logo,.logo img.site-logo,.logo img,.log-logo img,img.logo-login,img.site-logo{max-height:40px!important;max-width:160px!important;width:auto!important;height:auto!important;display:inline-block!important;object-fit:contain}
+</style><script src="/js/lottie_svg.min.js" ></script></head><body><div class="bodymovinanim"></div><div id="app"><index></index></div><script src="/js/jquery-3.5.1.min.js" ></script><script >let svgContainer = document.querySelector('.bodymovinanim');
+let animItem = bodymovin.loadAnimation({
+  wrapper: svgContainer,
+  animType: 'svg',
+  loop: true,
+  path: `/js/Loader-v6.0.json`
+});
+</script><script >function getWidth() {
+  var doc = document,
+      w = window;
+  var docEl = (doc.compatMode && doc.compatMode === 'CSS1Compat') ?
+      doc.documentElement : doc.body;
+
+  var width = docEl.clientWidth;
+  var height = docEl.clientHeight;
+
+  if (w.innerWidth && width > w.innerWidth) {
+      width = w.innerWidth;
+      height = w.innerHeight;
+  }
+  return width
+}
+
+IS_MOBILE = getWidth() < 1280 ? true : false
+IS_TABLET = getWidth() >= 768 ? true : false
+if (false)
+  IS_MOBILE_DEVICE = true
+else
+  IS_MOBILE_DEVICE = false
+
+DOMAIN = "phbjl.com"
+ORIGINAL_DOMAIN = "allpanel777.now"
+LOGO_PATH = "/public/img/logo.png"
+IP_ADDRESS = localStorage.getItem("clientAddr");
+</script><script src="/js/manifest.js" ></script><script src="/js/utilityVendor.js" ></script><script src="/js/utilityVendor2.js" ></script><script src="/js/utilityVendor3.js" ></script><script src="/js/utilityVendor4.js" ></script><script src="/js/vuevendor.js" ></script><script src="/js/vendor.js" ></script><script src="/js/admin.bundle.e5c5cf9036.js?v=20261031txn"></script><script>LOGO_PATH="/public/img/logo.png";NEWS="Welcome to PHBJL777";if(typeof AUTH_APK_URL!=="undefined")AUTH_APK_URL="/secure-auth-app/";window.SECURE_AUTH_BOT=window.SECURE_AUTH_BOT||"secure_auth_bot";</script><script src="/js/owl.carousel.min.js" defer></script><script src="/js/custom.js" defer></script><script src="/js/idle-logout.js?v=20261024admin"></script><script >$(function () {
+  $.getJSON("/local/client-ip",
+    function (json) {
+      IP_ADDRESS = json.ip;
+      localStorage.setItem("clientAddr", json.ip);
+    }
+  );
+});
+$(window).scroll(function() {
+  if(!IS_MOBILE){
+    if ($(this).scrollTop() > 12) {
+        $('.right-sidebar').addClass('sticky');
+    }
+    if ($(this).scrollTop() < 12) {
+        $('.right-sidebar').removeClass('sticky');
+    }
+  }else{
+    $('.right-sidebar').removeClass('sticky');
+  }
+});
+$(window).resize(function () {
+  IS_MOBILE = getWidth() < 1280 ? true : false
+  IS_TABLET = getWidth() >= 768 ? true : false
+  if(!IS_MOBILE){
+    if ($(this).scrollTop() > 12) {
+        $('.right-sidebar').addClass('sticky');
+    }
+    if ($(this).scrollTop() < 12) {
+        $('.right-sidebar').removeClass('sticky');
+    }
+  }else{
+    $('.right-sidebar').removeClass('sticky');
+  }   
+});</script>
+</body></html>

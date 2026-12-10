@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="undefined">
+  <title>PHBJL777</title>
+  <link rel="icon" href="/public/img/fav-icons/a.png">
+  <link rel="preload" href="/public/js/vendor.js" as="script" fetchpriority="high">
+  <link rel="preload" href="/public/js/app.bundle.126ac668ea.js?v=20261025aviator1" as="script" fetchpriority="high">
+  <link rel="preload" href="/public/js/vendor5.js" as="script">
+  <link rel="preload" href="/public/js/vendor4.js" as="script">
+  <link rel="preload" href="/public/js/dev.js" as="script">
+  <link rel="stylesheet" href="/public/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/public/css/control.css">
+  <link rel="stylesheet" href="/public/css/fonts.css">
+  <link rel="stylesheet" href="/public/css/color.css">
+  <link rel="stylesheet" href="/public/css/style.css">
+  <link rel="stylesheet" href="/public/css/responsive.css">
+  <link rel="stylesheet" href="/public/css/main.css">
+  <link rel="stylesheet" href="/public/css/google-fonts.css">
+  <link rel="stylesheet" href="/public/css/theme.css">
+  <link rel="stylesheet" href="/public/css/custom.css?v=20261101scroll1">
+  <script src="/public/js/local-assets.js"></script>
+  <script src="/public/js/session-guard.js?v=20261024keep"></script>
+<script>
+(function() {
+  try {
+    var AUTH_KEYS = ["token", "user", "userDetails", "isLoggedin", "lastActivityAt"];
+    var FAKE_TOKEN = "local_jwt_token_demo_12345";
+
+    function parseJson(raw) {
+      if (!raw) return null;
+      try {
+        var value = JSON.parse(raw);
+        return value && typeof value === "object" ? value : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function readUser() {
+      return parseJson(localStorage.getItem("user")) || parseJson(localStorage.getItem("userDetails")) || {};
+    }
+
+    function shouldClearGuestSession() {
+      var user = readUser();
+      var token = String(localStorage.getItem("token") || user.token || "").trim();
+      // Only wipe empty / placeholder tokens. Real demo logins use a hex token.
+      if (!token || token === "null" || token === "undefined" || token === FAKE_TOKEN) return true;
+      return false;
+    }
+
+    if (shouldClearGuestSession()) {
+      AUTH_KEYS.forEach(function (key) {
+        localStorage.removeItem(key);
+      });
+      document.cookie = "ap_token=; Path=/; Max-Age=0";
+      document.cookie = "ap_demo=; Path=/; Max-Age=0";
+      document.cookie = "ap_user=; Path=/; Max-Age=0";
+      document.cookie = "ap_sess=; Path=/; Max-Age=0";
+    }
+  } catch (e) {
+    console.warn("Storage init:", e);
+  }
+})();
+(function () {
+  var demoSession = false;
+  var clearing = false;
+  var AUTH_KEY = { token: 1, user: 1, userDetails: 1, isLoggedin: 1 };
+
+  function storedDemo() {
+    try {
+      if (/(?:^|;\s*)ap_demo=1(?:;|$)/.test(document.cookie)) return true;
+      var raw = String(localStorage.getItem("user") || "") + String(localStorage.getItem("userDetails") || "");
+      if (/"isDemoUser"\s*:\s*true/.test(raw) || /"isDemo"\s*:\s*1/.test(raw)) return true;
+      if (/"uname"\s*:\s*"demo(?:User)?"/i.test(raw) || /"username"\s*:\s*"demo(?:User)?"/i.test(raw)) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function rememberDemo() {
+    if (storedDemo()) demoSession = true;
+  }
+
+  function emptyStorage() {
+    if (clearing) return;
+    clearing = true;
+    var keep = ["locale", "admin_token", "admin_user", "adminLastActivityAt", "admin_open_tabs", "admin_pending_close"];
+    var saved = {};
+    keep.forEach(function (key) {
+      try {
+        var value = localStorage.getItem(key);
+        if (value != null) saved[key] = value;
+      } catch (e) {}
+    });
+    try { localStorage.clear(); } catch (e) {}
+    Object.keys(saved).forEach(function (key) {
+      try { localStorage.setItem(key, saved[key]); } catch (e) {}
+    });
+    try { sessionStorage.clear(); } catch (e) {}
+    ["ap_token", "ap_demo", "ap_user", "ap_sess"].forEach(function (name) {
+      document.cookie = name + "=; Path=/; Max-Age=0";
+    });
+    demoSession = false;
+    clearing = false;
+  }
+
+  rememberDemo();
+  var origRemove = localStorage.removeItem.bind(localStorage);
+  var origSet = localStorage.setItem.bind(localStorage);
+  localStorage.removeItem = function (key) {
+    rememberDemo();
+    var wasDemo = demoSession;
+    origRemove(key);
+    if (!clearing && wasDemo && AUTH_KEY[key]) {
+      var reloaded = false;
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        reloaded = !!(nav && nav.type === 'reload');
+      } catch (e) {}
+      if (!reloaded) emptyStorage();
+    }
+  };
+  localStorage.setItem = function (key, value) {
+    origSet(key, value);
+    if (!clearing) rememberDemo();
+  };
+
+  if (window.fetch) {
+    var origFetch = window.fetch.bind(window);
+    window.fetch = function (input) {
+      var url = typeof input === "string" ? input : (input && input.url) || "";
+      var pendingDemo = demoSession && /logout/i.test(url);
+      var result = origFetch.apply(window, arguments);
+      if (pendingDemo && result && result.then) {
+        result.then(emptyStorage, emptyStorage);
+      }
+      return result;
+    };
+  }
+  var origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    this.__logoutUrl = url;
+    return origOpen.apply(this, arguments);
+  };
+  var origSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function () {
+    if (demoSession && /logout/i.test(String(this.__logoutUrl || ""))) {
+      this.addEventListener("loadend", emptyStorage);
+    }
+    return origSend.apply(this, arguments);
+  };
+  window.__clearDemoStorage = emptyStorage;
+})();
+</script>
+<script>
+(function () {
+  function tune(img) {
+    if (!img || img.tagName !== "IMG" || img.dataset.apTuned) return;
+    img.dataset.apTuned = "1";
+    if (img.style.display === "none" || (img.getAttribute("style") && img.getAttribute("style").indexOf("display") !== -1)) return;
+    if (!img.hasAttribute("decoding")) img.decoding = "async";
+    var logo = img.closest && img.closest(".logo, .logo-box, .log-logo, .logo-login, .header-top");
+    if (!logo && !/logo/i.test(String(img.className || "") + String(img.alt || "")) && !img.hasAttribute("loading")) {
+      img.loading = "lazy";
+    }
+  }
+  function scan(node) {
+    if (!node || node.nodeType !== 1) return;
+    if (node.tagName === "IMG") tune(node);
+    if (!node.querySelectorAll) return;
+    var list = node.querySelectorAll("img");
+    for (var i = 0; i < list.length; i++) tune(list[i]);
+  }
+  var observer = new MutationObserver(function (records) {
+    for (var i = 0; i < records.length; i++) {
+      var nodes = records[i].addedNodes;
+      for (var j = 0; j < nodes.length; j++) scan(nodes[j]);
+    }
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
+  <script src="/public/js/jquery.min.js"
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"
+    ></script>
+  <script src="/public/js/lottie.min.js"
+    ></script>
+  <script async >document.onreadystatechange = function () {
+  var state = document.readyState
+  if (state == 'complete') {
+    document.querySelector('.bodymovinanim').style.display = 'none';
+  }
+}
+</script>
+  <link rel="preload" href="/public/css/fontawesome.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/public/css/fontawesome.css"></noscript>
+  <link rel="preload" href="/public/css/animate.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/public/css/animate.css"></noscript>
+  <link rel="preload" href="/public/css/owl.carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/public/css/owl.carousel.min.css"></noscript>
+  <link rel="preload" href="/public/css/owl.theme.default.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/public/css/owl.theme.default.min.css"></noscript>
+  <link rel="preload" href="/public/css/web-fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/public/css/web-fonts.css"></noscript>
+  <link rel="preload" href="/public/css/animation.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/public/css/animation.css"></noscript>
+  <link rel="preload" href="/public/css/animation-mobile.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/public/css/animation-mobile.css"></noscript>
+  <script >
+</script>
+<script>
+/*! loadCSS rel=preload polyfill */
+(function(){var l=document.createElement("link");if(!("onload" in l))return;document.querySelectorAll('link[rel="preload"][as="style"]').forEach(function(n){if(!n.onload){n.onload=function(){this.rel="stylesheet"}}});})();
+</script>
+</head>
+
+<body>
+  <div class="bodymovinanim"></div>
+  <div id="app">
+    <index></index>
+  </div>
+  <script fetchpriority="low" src="/public/js/sweetalert2.js" defer ></script>
+  <script fetchpriority="low" src="/public/js/firebase-app.js" defer
+    ></script>
+  <script fetchpriority="low" src="/public/js/firebase-messaging.js" defer
+    ></script>
+  <script fetchpriority="low" src="/public/js/thumbmark.js" defer
+    ></script>
+  <script >let svgContainer = document.querySelector('.bodymovinanim');
+let animItem = bodymovin.loadAnimation({
+  wrapper: svgContainer,
+  animType: 'svg',
+  loop: true,
+  path: `/public/js/Loader-v6.0.json`
+});
+</script>
+  <script >function getWidth() {
+  var doc = document,
+    w = window;
+  var docEl = (doc.compatMode && doc.compatMode === 'CSS1Compat') ?
+    doc.documentElement : doc.body;
+
+  var width = docEl.clientWidth;
+  var height = docEl.clientHeight;
+
+  if (w.innerWidth && width > w.innerWidth) {
+    width = w.innerWidth;
+    height = w.innerHeight;
+  }
+  return width
+}
+
+IS_MOBILE = getWidth() < 1280 ? true : false
+IS_TABLET = getWidth() >= 768 ? true : false
+IS_LAPTOP = getWidth() >= 1280 ? true : false
+$(window).resize(function () {
+  IS_MOBILE = getWidth() < 1280 ? true : false
+  IS_TABLET = getWidth() >= 768 ? true : false
+  IS_LAPTOP = getWidth() >= 1280 ? true : false
+  if (!IS_MOBILE) {
+    let el = document.querySelector(".sidebar-left")
+    if (el) {
+      el.style.removeProperty('display')
+    }
+  }
+});
+
+DOMAIN = "allpanel777.com"
+ORIGINAL_DOMAIN = "allpanel777.now"
+LOGO_PATH = "/public/img/logo.png"
+THEME = ""
+
+if(THEME == 'light'){
+  if(DOMAIN == 'world777.com'){
+    LOGO_PATH = `/public/img/logo-blue.png`;
+  }
+  document.documentElement.dataset.theme = 'light';
+}
+else if(THEME == 'blue'){
+  if(DOMAIN == 'world777.com'){
+    LOGO_PATH = `/public/img/logo-blue.png`;
+  }
+  document.documentElement.dataset.theme = 'blue';
+}
+else if(THEME == 'dark'){
+  document.documentElement.dataset.theme = 'dark';
+}
+</script>
+  <script fetchpriority="low" src="/public/js/metered-video.js" defer ></script>
+  <script src="/public/js/manifest.js" ></script>
+  <script src="/public/js/dev.js"
+    ></script>
+  <script src="/public/js/vendor1.js"
+    ></script>
+  <script src="/public/js/vendor2.js"
+    ></script>
+  <script src="/public/js/vendor3.js"
+    ></script>
+  <script src="/public/js/vendor4.js"
+    ></script>
+  <script src="/public/js/vendor5.js"
+    ></script>
+  <script src="/public/js/vendor6.js"></script>
+  <script src="/public/js/vendor.js"></script>
+  <script>
+(function () {
+  function welcomeKey() {
+    try {
+      var raw = localStorage.getItem("user") || localStorage.getItem("userDetails") || "{}";
+      var user = JSON.parse(raw);
+      var name = String((user && (user.uname || user.username)) || "").trim().toLowerCase();
+      return name ? "phbjlWelcomeOnce:" + name : "phbjlWelcomeOnce";
+    } catch (e) {
+      return "phbjlWelcomeOnce";
+    }
+  }
+  function alreadySeen() {
+    try { return localStorage.getItem(welcomeKey()) === "1"; } catch (e) { return false; }
+  }
+  window.phbjlWelcomeAlreadySeen = alreadySeen;
+  window.phbjlMarkWelcomeSeen = function () {
+    try {
+      localStorage.setItem(welcomeKey(), "1");
+      localStorage.setItem("isLoggedin", "false");
+    } catch (e) {}
+  };
+  var nativeSet = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (key, value) {
+    if (key === "isLoggedin" && String(value) === "true" && alreadySeen()) value = "false";
+    return nativeSet.call(this, key, value);
+  };
+})();
+</script>
+<script src="/public/js/app.bundle.126ac668ea.js?v=20261025aviator1"></script>
+<script>
+BUCKET_PATH = "/sitethemedata.com/";
+IMG_PATH = "/wver.sprintstaticdata.com/v238/static/";
+if (typeof HOME_THEME_BANNERS_FROM !== "undefined") HOME_THEME_BANNERS_FROM = "/sitethemedata.com/sitethemes/common1/front/";
+if (typeof HOME_THEME_SIDE_BANNERS_FROM !== "undefined") HOME_THEME_SIDE_BANNERS_FROM = "/sitethemedata.com/sitethemes/common1/front/";
+if (typeof APK_URL !== "undefined") APK_URL = APK_URL.replace("https://sitethemedata.com", "/sitethemedata.com");
+if (typeof AUTH_APK_URL !== "undefined") AUTH_APK_URL = "/secure-auth-app/";
+if (typeof IMAGE_LOGO !== "undefined") IMAGE_LOGO = IMAGE_LOGO.replace("https://sitethemedata.com", "/sitethemedata.com");
+window.SECURE_AUTH_BOT = window.SECURE_AUTH_BOT || "secure_auth_bot";
+LANGUAGES_LIST = [
+  { _id: "en", name: "English", code: "en" },
+  { _id: "hi", name: "हिंदी", code: "hi" },
+  { _id: "mr", name: "मराठी", code: "mr" },
+  { _id: "gu", name: "ગુજરાતી", code: "gu" },
+  { _id: "ta", name: "தமிழ்", code: "ta" }
+];
+(function () {
+  var allowed = { en: 1, hi: 1, mr: 1, gu: 1, ta: 1 };
+  try {
+    if (!allowed[localStorage.getItem("locale")]) localStorage.setItem("locale", "en");
+  } catch (e) {}
+})();
+NEWS = "Welcome to PHBJl777";
+(function () {
+  try {
+    var el = document.querySelector("#app");
+    var vm = el && el.__vue__;
+    if (vm && vm.$store && vm.$store.state) vm.$store.state.newsMsg = NEWS;
+  } catch (e) {}
+})();
+</script>
+
+  <script fetchpriority="low" src="/public/js/typed.min.js" defer></script>
+  <script src="/public/js/custom.js?v=20261101cashoutref" defer></script>
+  <script src="/public/js/idle-logout.js?v=20261024idle5" defer></script>
+  <script src="/public/js/sw.js" defer
+    ></script>
+  
+  
+</body>
+
+</html>

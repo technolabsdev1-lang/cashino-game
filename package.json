@@ -1,0 +1,22 @@
+{
+  "name": "allpanel777",
+  "version": "1.0.0",
+  "description": "Allpanel777 web application with public static assets",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "serve": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "crypto-js": "^4.2.0",
+    "dotenv": "^18.0.3",
+    "mysql2": "^3.24.4",
+    "qrcode": "^1.5.4",
+    "socket.io-client": "^4.8.3",
+    "ws": "^8.21.3"
+  }
+}

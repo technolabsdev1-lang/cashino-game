@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "msg": "Success",
+  "status": 200,
+  "data": {
+    "t1": [
+      { "bid": 1, "bval": 25, "btxt": "25" },
+      { "bid": 2, "bval": 50, "btxt": "50" },
+      { "bid": 3, "bval": 100, "btxt": "100" },
+      { "bid": 4, "bval": 200, "btxt": "200" },
+      { "bid": 5, "bval": 500, "btxt": "500" },
+      { "bid": 6, "bval": 1000, "btxt": "1000" }
+    ],
+    "t2": [
+      { "mmval": 1, "voamt": 1, "brate": 1, "bratemin": 1, "bratemul": 1, "bmval": 1 }
+    ],
+    "autocon": false
+  }
+}

@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+
+# Local backups, archives, logs
+*.bak*
+backups/
+logs/
+scratch/
+*.log
+*.tgz
+*.zip
+*.sql
+*.sql.gz
+
+# Runtime state and user data
+data/database.json
+data/client-sessions.json
+data/.session-secret
+data/secure-auth.json
+data/round-results.json
+data/odds-cache.json
+data/tv-cache.json
+data/user-games.tsv
+admin/data/sessions.json
+admin/data/txn-tokens.json
+sport-playback-cache.json

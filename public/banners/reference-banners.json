@@ -1,0 +1,186 @@
+{
+  "source": "https://dmt7777.com/sport",
+  "updatedAt": "2026-12-09T11:00:43.136Z",
+  "homePath": "/public/banners/",
+  "sidePath": "/public/sidebanners/",
+  "home": [
+    {
+      "image": "1796756165573.webp",
+      "gtype": "fantasy",
+      "gmid": "mini_roulette",
+      "ftype": "Dim Fantasy"
+    },
+    {
+      "image": "1796797239650.webp",
+      "gtype": ""
+    },
+    {
+      "image": "1795930084941.webp",
+      "gtype": "Casino",
+      "ctype": 1,
+      "tabId": 2
+    },
+    {
+      "image": "1796756187925.webp",
+      "gtype": "Casino",
+      "ctype": 4,
+      "gmid": "teen9",
+      "tabId": 35,
+      "ename": "Teenpatti Test"
+    },
+    {
+      "image": "1795930190054.jpeg",
+      "gtype": "Casino",
+      "ctype": 1,
+      "tabId": 2
+    },
+    {
+      "image": "1796795754432.webp",
+      "gtype": "Game",
+      "ename": "Cricket",
+      "eid": 4,
+      "gameId": "566661678"
+    },
+    {
+      "image": "1796756216131.webp",
+      "gtype": "slot",
+      "gmid": "859",
+      "pid": 64,
+      "catid": 173
+    },
+    {
+      "image": "1796714617367.webp",
+      "gtype": "Game",
+      "ename": "Boxing",
+      "eid": 6,
+      "gameId": "793698136"
+    }
+  ],
+  "trending": [
+    {
+      "image": "1790001571221.webp",
+      "gtype": "slot",
+      "gmid": "859",
+      "pid": 64,
+      "catid": 173
+    },
+    {
+      "image": "1795250610812.webp",
+      "gtype": "fantasy",
+      "gmid": "viman",
+      "ftype": "Dim Fantasy"
+    },
+    {
+      "image": "1794934165382.webp",
+      "gtype": "Casino",
+      "ctype": 1,
+      "gmid": "221026",
+      "tabId": 2,
+      "ename": "Diwali Auto Roulette"
+    },
+    {
+      "image": "1795250587362.webp",
+      "gtype": "fantasy",
+      "gmid": "guddu",
+      "ftype": "Dim Fantasy"
+    },
+    {
+      "image": "1794934207772.webp",
+      "gtype": "Casino",
+      "ctype": 1,
+      "gmid": "221005",
+      "tabId": 2,
+      "ename": "Namaste Roulette"
+    },
+    {
+      "image": "1793871572157.webp",
+      "gtype": "fantasy",
+      "gmid": "trainx",
+      "ftype": "Dim Fantasy"
+    },
+    {
+      "image": "1794934233335.webp",
+      "gtype": "Casino",
+      "ctype": 1,
+      "gmid": "221000",
+      "tabId": 2,
+      "ename": "Speed Roulette"
+    },
+    {
+      "image": "1793873869853.webp",
+      "gtype": "fantasy",
+      "gmid": "mines",
+      "ftype": "Dim Fantasy"
+    },
+    {
+      "image": "1790057041808.webp",
+      "gtype": "slot",
+      "gmid": "807",
+      "pid": 64,
+      "catid": 173
+    },
+    {
+      "image": "1794934258170.webp",
+      "gtype": "Casino",
+      "ctype": 1,
+      "gmid": "221008",
+      "tabId": 2,
+      "ename": "SkyLine roulette"
+    },
+    {
+      "image": "1793879684069.webp",
+      "gtype": "fantasy",
+      "gmid": "mini_roulette",
+      "ftype": "Dim Fantasy"
+    },
+    {
+      "image": "1790055456776.webp",
+      "gtype": "slot",
+      "gmid": "302",
+      "pid": 64,
+      "catid": 173
+    },
+    {
+      "image": "1793874751865.webp",
+      "gtype": "fantasy",
+      "gmid": "diamondx",
+      "ftype": "Dim Fantasy"
+    },
+    {
+      "image": "1784278387922.webp",
+      "gtype": "Casino",
+      "ctype": 4,
+      "gmid": "poker20",
+      "tabId": 21,
+      "ename": "20-20 Poker"
+    },
+    {
+      "image": "1793874782267.webp",
+      "gtype": "fantasy",
+      "gmid": "chicken",
+      "ftype": "Dim Fantasy"
+    },
+    {
+      "image": "1790401470571.png",
+      "gtype": "Casino",
+      "ctype": 4,
+      "gmid": "superover2",
+      "tabId": 35,
+      "ename": "Super Over2"
+    },
+    {
+      "image": "1793874820092.webp",
+      "gtype": "fantasy",
+      "gmid": "color_prediction",
+      "ftype": "Dim Fantasy"
+    },
+    {
+      "image": "1786954491579.webp",
+      "gtype": "Casino",
+      "ctype": 4,
+      "gmid": "dt20",
+      "tabId": 23,
+      "ename": "20-20 Dragon Tiger"
+    }
+  ]
+}

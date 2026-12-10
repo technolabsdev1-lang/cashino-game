@@ -1,0 +1,11 @@
+{
+  "name": "allpanel777-admin",
+  "version": "1.0.0",
+  "description": "AllPanel777 Admin Local Server. Dependencies install from the parent package.json.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "license": "ISC"
+}

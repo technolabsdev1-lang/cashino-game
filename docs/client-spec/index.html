@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHBJL777 — Sports and Casino, how it works</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font: 16px/1.5 Georgia, "Times New Roman", serif; color: #1c1c1c; background: #f6f4ef; }
+    header, main, footer { max-width: 920px; margin: 0 auto; padding: 28px 20px; }
+    header { background: #141414; color: #f4f1ea; max-width: none; }
+    header div { max-width: 920px; margin: 0 auto; }
+    h1 { font-family: "Segoe UI", sans-serif; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 8px; }
+    h2 { font-family: "Segoe UI", sans-serif; margin: 36px 0 8px; }
+    h3 { font-family: "Segoe UI", sans-serif; margin: 22px 0 6px; }
+    .kicker { color: #e3a008; font-family: "Segoe UI", sans-serif; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+    figure { margin: 16px 0 8px; }
+    img, video { width: 100%; border-radius: 8px; background: #111; }
+    figcaption { font-family: "Segoe UI", sans-serif; font-size: 13px; color: #555; margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; font-family: "Segoe UI", sans-serif; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e6e2d8; vertical-align: top; }
+    th { background: #efeae0; }
+    .note { background: #fff; border-left: 4px solid #e3a008; padding: 10px 14px; }
+    a { color: #0b5cab; }
+    footer { color: #666; font-size: 13px; font-family: "Segoe UI", sans-serif; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="kicker">Client walkthrough · 8 December 2026</div>
+      <h1>PHBJL777 — Sports and Casino</h1>
+      <p>How a live match and a casino round work, captured on the running application while Dubai Capitals v Sharjah Warriors was in play.</p>
+    </div>
+  </header>
+  <main>
+    <h2>Video</h2>
+    <p>Four screens from the live site, six seconds each: the cricket match, session markets, Teenpatti, and roulette.</p>
+    <video controls poster="01-live-match.png">
+      <source src="PHBJL-sports-casino-walkthrough.mp4" type="video/mp4">
+    </video>
+    <p>Open this folder and send <strong>index.html</strong> together with the pictures and the mp4. The video plays in the page.</p>
+
+    <h2>Live match checked tonight</h2>
+    <figure>
+      <img src="01-live-match.png" alt="Live score and match odds for Dubai Capitals v Sharjah Warriors">
+      <figcaption>International League T20. Dubai Capitals 160/8. Sharjah Warriors 113/2 after 13 overs, needing 48 from 42 balls. Venue: Dubai International Cricket Stadium.</figcaption>
+    </figure>
+    <p>The scoreboard, Match Odds, and both Bookmaker markets were updating together. Sharjah Warriors were the short price on Match Odds (about 1.03 to 1.08). Dubai Capitals were the long price (about 18.5 to 22). Bookmaker showed the same story in the local price style: Sharjah around 4 to 7, Dubai around 1666 to 2000.</p>
+
+    <h2>Sports — what the player sees</h2>
+    <p>A player opens a match and gets one screen with the score and every market that is open.</p>
+    <table>
+      <tr><th>Market</th><th>What it is</th><th>When it closes</th></tr>
+      <tr><td>Match Odds</td><td>Which team wins. Back is blue, lay is pink. Several prices are shown so the player can take the size they want.</td><td>When the match has a winner and Match Odds leave the live book. The winning team is paid. The other team loses. The locked amount is released.</td></tr>
+      <tr><td>Bookmaker and Bookmaker 2</td><td>Same match, quoted the exchange way (1666 means 17.66). Cashout is on the market header.</td><td>Same result as Match Odds. A trailing full stop on a team name does not stop settlement.</td></tr>
+      <tr><td>Tied Match</td><td>Yes or No.</td><td>If a team wins, No wins. If the match is tied, Yes wins.</td></tr>
+    </table>
+
+    <h3>Session and fancy markets</h3>
+    <figure>
+      <img src="02-session-markets.png" alt="Normal, innings line, and over-by-over markets">
+      <figcaption>Same live match, further down the page. Pink is lay, blue is back. A finished line shows Suspended.</figcaption>
+    </figure>
+    <table>
+      <tr><th>Line on the screen</th><th>What the number means</th><th>Who wins</th></tr>
+      <tr><td>15 over run SW</td><td>Sharjah’s total runs at the end of over 15. The small number under the price (100) is the rate per 100.</td><td>Back wins if the total is the line or higher. Lay wins if the total is under the line.</td></tr>
+      <tr><td>Only 15 over run SW</td><td>Runs scored inside that one over, not the innings total.</td><td>Same back and lay rule, using only that over’s runs.</td></tr>
+      <tr><td>1.6 ball run</td><td>The team total when that ball is finished, including wides and no-balls.</td><td>Settles as soon as that ball is complete. It does not wait for the whole over.</td></tr>
+      <tr><td>15 over run odd even</td><td>Odd or even total at the end of the over. Both sides are priced near 1.96.</td><td>Back is odd. Lay is even.</td></tr>
+      <tr><td>2nd Innings 15 Overs Line</td><td>The innings total at that over.</td><td>Same as an over-run line.</td></tr>
+    </table>
+    <p class="note">A line stays open until that over or ball is actually finished. “13 over run SW” was suspended on this screen because over 13 had already been bowled. Overs 14 and 15 were still priced because they had not been bowled yet. The app does not guess a winner, and it does not void a bet just because the price disappears for a moment.</p>
+    <p>This runs for cricket, football, tennis, and the other sports on the exchange. A market settles only when that sport publishes a real result. If the odds feed drops, open bets stay open.</p>
+
+    <h2>Casino — what the player sees</h2>
+    <figure>
+      <img src="03-casino-teen20.png" alt="20-20 Teenpatti betting layout">
+      <figcaption>20-20 Teenpatti, round 102261208225636. Player A and Player B at 1.98, plus baccarat, total, pair, and colour.</figcaption>
+    </figure>
+    <p>Each casino table is a short round. The player taps a price, enters a stake, and the stake is locked against the balance. When the round result is published, the winning box is paid and the other boxes on that same market lose, so the lock comes off and the next round can be bet.</p>
+    <table>
+      <tr><th>Table</th><th>Main bet</th><th>How it settles</th></tr>
+      <tr><td>20-20 Teenpatti</td><td>Player A or Player B</td><td>The round result names the winner. Pair, colour, and total use the round description, not the main A/B code alone.</td></tr>
+      <tr><td>Dragon Tiger, Lucky 7, Baccarat, 32 Cards</td><td>The two or three main boxes, including Tie where the table has one</td><td>The published winner pays that box. The other main boxes lose.</td></tr>
+      <tr><td>Queen, Bollywood, Race to 20, Cricket Match 20</td><td>One winning box out of the list</td><td>The winning box is paid. The other boxes on that list lose.</td></tr>
+      <tr><td>Roulette</td><td>A number, split, column, dozen, red, black, odd, or even</td><td>The result is the pocket (00 is zero, 36 is thirty-six). Straight numbers and the outside bets that cover that pocket settle.</td></tr>
+      <tr><td>Goal</td><td>Which player scores, and how</td><td>The scorer is paid and the other players lose. Shot, header, penalty, and free kick settle from the round text.</td></tr>
+      <tr><td>Super Over and 5Five Cricket</td><td>Team A or Team B</td><td>The winning team is paid. If the scores are level, both bets are void and the stake is released.</td></tr>
+    </table>
+    <figure>
+      <img src="04-casino-roulette.png" alt="Unique Roulette board between rounds">
+      <figcaption>Unique Roulette between spins. The last numbers were 0 and 36. Locked cells mean that spin is closed; the next spin opens the prices again. Stake range on this table was 25 to 1 lakh.</figcaption>
+    </figure>
+    <p>Repeat places the same stake on the current round. Removing one Worli chip removes that chip only.</p>
+
+    <h2>What the client can open</h2>
+    <p>The application is running locally.</p>
+    <ul>
+      <li>Home and sports: <a href="http://localhost:3004/">http://localhost:3004/</a></li>
+      <li>This live match: <a href="http://localhost:3004/sport/game/SeK7puKGhm+IDlF%2FzygDVg==/LBlQwCEXzb6lpJkluU2iVw==">Dubai Capitals v Sharjah Warriors</a></li>
+      <li>Teenpatti: <a href="http://localhost:3004/casino/teenpattit20">20-20 Teenpatti</a></li>
+      <li>Roulette: <a href="http://localhost:3004/casino/our-roulette">Unique Roulette</a></li>
+    </ul>
+    <p>Use Demo on the home page to enter with 1,500 points. Demo starts a fresh practice account.</p>
+  </main>
+  <footer>
+    Captured 8 December 2026 from the local PHBJL777 application while the ILT20 match was live.
+  </footer>
+</body>
+</html>

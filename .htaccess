@@ -1,0 +1,47 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 1. Direct all API routes to api.php
+    RewriteRule ^api(/.*)?$ api.php [QSA,L]
+
+    # 2. Rewrite CDN asset paths to local public folder
+    RewriteRule ^sitethemedata\.com/(.*)$ public/sitethemedata.com/$1 [L]
+    RewriteRule ^(?:wver\.sprintstaticdata\.com/v238/static/front|static/front)/(.*)$ public/$1 [L]
+
+    # 3. Direct public asset folders
+    RewriteRule ^public/css/(.*)$ public/css/$1 [L]
+    RewriteRule ^public/js/(.*)$ public/js/$1 [L]
+    RewriteRule ^public/fonts/(.*)$ public/fonts/$1 [L]
+    RewriteRule ^public/sounds/(.*)$ public/sounds/$1 [L]
+    RewriteRule ^public/img/(.*)$ public/img/$1 [L]
+    RewriteRule ^public/images/(.*)$ public/images/$1 [L]
+
+    # 4. If actual requested file or directory exists, serve it
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 5. SPA Fallback for all other routes (including /slot, /aviator, /casino, etc.)
+    RewriteRule ^(.*)$ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "*"
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType text/html .html .php
+    AddType text/css .css
+    AddType application/javascript .js
+    AddType application/json .json
+    AddType image/webp .webp
+    AddType image/svg+xml .svg
+    AddType image/jpeg .jpg .jpeg
+    AddType image/png .png
+    AddType font/woff .woff
+    AddType font/woff2 .woff2
+    AddType font/ttf .ttf
+</IfModule>
